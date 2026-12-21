@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - 'lingobot-ai-fixed-react19-expo5433.zip'
+      - 'lingobot-ai-starter.zip'
       - '.github/workflows/build-android.yml'
 
 jobs:
@@ -27,7 +27,7 @@ jobs:
 
       - name: Extract project
         run: |
-          unzip -q lingobot-ai-fixed-react19-expo5433.zip -d extracted
+          unzip -q lingobot-ai-starter.zip -d extracted
           echo "PROJECT_DIR=extracted/lingobot-ai-starter" >> $GITHUB_ENV
 
       - name: Install dependencies
