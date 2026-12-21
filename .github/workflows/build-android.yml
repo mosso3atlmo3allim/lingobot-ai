@@ -36,9 +36,15 @@ jobs:
 
       - name: Fix Expo dependencies
         working-directory: extracted/lingobot-ai-starter
-        run: |
-          npx expo install --fix
-          npx expo config --type public
+        run: npx expo install --fix
+
+      - name: Check installed Expo versions
+        working-directory: extracted/lingobot-ai-starter
+        run: npm ls expo expo-asset expo-sqlite expo-modules-core
+
+      - name: Check Expo configuration
+        working-directory: extracted/lingobot-ai-starter
+        run: npx expo config --type public
 
       - name: Install EAS CLI
         run: npm install -g eas-cli
