@@ -1,0 +1,49 @@
+
+name: Build LingoBot Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'lingobot-ai-fixed.zip'
+      - '.github/workflows/build-android.yml'
+
+jobs:
+  build:
+    name: Build Android APK
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: ''
+
+      - name: Install unzip
+        run: sudo apt-get update && sudo apt-get install -y unzip
+
+      - name: Extract project
+        run: |
+          unzip -q lingobot-ai-fixed.zip -d extracted
+          echo "PROJECT_DIR=extracted/lingobot-ai-starter" >> $GITHUB_ENV
+
+      - name: Install dependencies
+        working-directory: extracted/lingobot-ai-starter
+        run: npm install
+
+      - name: Check Expo configuration
+        working-directory: extracted/lingobot-ai-starter
+        run: npx expo config --type public
+
+      - name: Install EAS CLI
+        run: npm install -g eas-cli
+
+      - name: Build APK
+        working-directory: extracted/lingobot-ai-starter
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: eas build --platform android --profile preview --non-interactive --wait
