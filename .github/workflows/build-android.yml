@@ -39,8 +39,15 @@ jobs:
         working-directory: extracted/lingobot-ai-starter
         run: npx expo config --type public
 
+
       - name: Install EAS CLI
         run: npm install -g eas-cli
+
+      - name: Link Expo project
+        working-directory: extracted/lingobot-ai-starter
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: eas init --id 4b61d400-698d-4a46-9d16-74d0dcebd5b5 --non-interactive
 
       - name: Build APK
         working-directory: extracted/lingobot-ai-starter
