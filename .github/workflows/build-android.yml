@@ -1,11 +1,10 @@
-
 name: Build LingoBot Android APK
 
 on:
   workflow_dispatch:
   push:
     paths:
-      - 'lingobot-ai-fixed.zip'
+      - 'lingobot-ai-fixed-react19-expo5433.zip'
       - '.github/workflows/build-android.yml'
 
 jobs:
@@ -35,10 +34,11 @@ jobs:
         working-directory: extracted/lingobot-ai-starter
         run: npm install
 
-      - name: Check Expo configuration
+      - name: Fix Expo dependencies
         working-directory: extracted/lingobot-ai-starter
-        run: npx expo config --type public
-
+        run: |
+          npx expo install --fix
+          npx expo config --type public
 
       - name: Install EAS CLI
         run: npm install -g eas-cli
